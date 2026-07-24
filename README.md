@@ -1,6 +1,6 @@
 # ProEssentials WPF Audio Waveform Oscilloscope
 
-A **ProEssentials v10 WPF .NET 8** dual-channel audio waveform visualizer
+A **Fun ProEssentials WPF .NET 8** dual-channel audio waveform visualizer
 that doubles as a real oscilloscope. Zoom out to see the full song structure.
 Zoom in with the mouse wheel to see individual waveform cycles — exactly like
 a real oscilloscope.
@@ -15,6 +15,12 @@ ProEssentials charting performance. Because why not.
 ---
 
 ![ProEssentials WPF Audio Waveform Oscilloscope](docs/Wpf-Audio-Oscilloscope-Chart-ProEssentials.png)
+
+---
+
+> **Found ProEssentials through this repo?** Use code **GITHUB15_OCT31** at checkout for 15% off your first license.
+>
+> Thanks for sharing — every share and star helps another engineer find this repo.
 
 ---
 

@@ -676,7 +676,21 @@ namespace AudioWaveform
         {
             string filePath = Path.GetFullPath(SongFiles[m_nCurrentSong]);
             mciSendString($"close {MCI_ALIAS}", null, 0, IntPtr.Zero);
-            mciSendString($"open \"{filePath}\" type waveaudio alias {MCI_ALIAS}", null, 0, IntPtr.Zero);
+
+            // MCI (Windows waveaudio) cannot open a file under a long folder path -- it returns
+            // error 304 (FILENAME INVALID). Trap it and tell the user to shorten the path rather
+            // than fail silently. Every command after a failed open would return 263 (device not
+            // open), so there is nothing to play.
+            int openRc = mciSendString($"open \"{filePath}\" type waveaudio alias {MCI_ALIAS}", null, 0, IntPtr.Zero);
+            if (openRc != 0)
+            {
+                MessageBox.Show(
+                    "Could not open the audio file.\n\n" +
+                    "Windows MCI audio cannot handle long file paths. Move this project to a short " +
+                    "folder path (for example  C:\\wpf-audio ) and run it again.",
+                    "Audio path too long", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;   // do not mark playing or start the timer
+            }
 
             if (m_nLastPositionMs > 0)
                 mciSendString($"play {MCI_ALIAS} from {m_nLastPositionMs}", null, 0, IntPtr.Zero);
